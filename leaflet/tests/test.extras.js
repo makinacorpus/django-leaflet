@@ -31,6 +31,40 @@ describe('Test Leaflet Extras', function() {
             done();
         });
 
+        it("should wrap plain reset view icon paths in url()", function() {
+            var script = document.createElement('script');
+            script.id = 'Control-ResetView-ICON';
+            script.type = 'application/json';
+            script.textContent = JSON.stringify('/static/leaflet/images/reset-view.png');
+            document.body.appendChild(script);
+            try {
+                new L.Control.ResetView(L.latLngBounds([[1, 1], [3, 3]]));
+                assert.equal(
+                    L.Control.ResetView.ICON,
+                    'url("/static/leaflet/images/reset-view.png")'
+                );
+            } finally {
+                document.body.removeChild(script);
+            }
+        });
+
+        it("should keep reset view icon paths already wrapped in url()", function() {
+            var script = document.createElement('script');
+            script.id = 'Control-ResetView-ICON';
+            script.type = 'application/json';
+            script.textContent = JSON.stringify('url(/static/custom/reset.png)');
+            document.body.appendChild(script);
+            try {
+                new L.Control.ResetView(L.latLngBounds([[1, 1], [3, 3]]));
+                assert.equal(
+                    L.Control.ResetView.ICON,
+                    'url(/static/custom/reset.png)'
+                );
+            } finally {
+                document.body.removeChild(script);
+            }
+        });
+
     });
 
 

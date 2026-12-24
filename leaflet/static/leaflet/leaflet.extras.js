@@ -24,7 +24,10 @@ L.Control.ResetView = L.Control.extend({
             L.Control.ResetView.TITLE = JSON.parse(titleElement.textContent);
         }
         if (!!iconElement) {
-            L.Control.ResetView.ICON = JSON.parse(iconElement.textContent);
+            const parsedIcon = JSON.parse(iconElement.textContent);
+            L.Control.ResetView.ICON = parsedIcon.startsWith("url(")
+                ? parsedIcon
+                : `url("${parsedIcon}")`;
         }
     },
 
