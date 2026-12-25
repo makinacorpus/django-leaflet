@@ -66,6 +66,9 @@ L.Map.DjangoMap = L.Map.extend({
         if (!isNaN(parseInt(djoptions.maxzoom, 10)))
             options.maxZoom = djoptions.maxzoom;
 
+        if (!isNaN(parseInt(djoptions.maxnativezoom, 10)))
+            options.maxNativeZoom = djoptions.maxnativezoom;
+
         // Translate to native options
         options = L.Util.extend(options,
             this._projectionOptions(djoptions));
@@ -136,18 +139,25 @@ L.Map.DjangoMap = L.Map.extend({
         if (layers.length == 1 && overlays.length == 0) {
             var layer = l2d(layers[0]);
             // Make the only layer match the map max/min_zoom
-            layer.options = L.Util.extend(layer.options, {
+            var layerOptions = {
                 minZoom: this.options.minZoom,
                 maxZoom: this.options.maxZoom
-            });
+            };
+            if (this.options.maxNativeZoom !== undefined && layer.options.maxNativeZoom === undefined) {
+                layerOptions.maxNativeZoom = this.options.maxNativeZoom;
+            }
+            layer.options = L.Util.extend(layer.options, layerOptions);
             L.tileLayer(layer.url, layer.options).addTo(this);
             return;
         }
 
         this.layerscontrol = L.control.layers().addTo(this);
         for (var i = 0, n = layers.length; i < n; i++) {
-            var layer = l2d(layers[i]),
-                l = L.tileLayer(layer.url, layer.options);
+            var layer = l2d(layers[i]);
+            if (this.options.maxNativeZoom !== undefined && layer.options.maxNativeZoom === undefined) {
+                layer.options.maxNativeZoom = this.options.maxNativeZoom;
+            }
+            var l = L.tileLayer(layer.url, layer.options);
             this.layerscontrol.addBaseLayer(l, layer.name);
             // Show first one as default
             if (i === 0) l.addTo(this);
