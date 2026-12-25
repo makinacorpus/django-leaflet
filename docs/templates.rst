@@ -127,9 +127,14 @@ initial map center, default, min and max zoom level, coordinate values precision
     'DEFAULT_ZOOM': 16,
     'MIN_ZOOM': 3,
     'MAX_ZOOM': 18,
+    'MAX_NATIVE_ZOOM': 18,
     'DEFAULT_PRECISION': 6,
 
 The tuple/list must contain (lat,lng) coords.
+
+``MAX_NATIVE_ZOOM`` sets the default ``maxNativeZoom`` option on tile layers
+when not explicitly specified in a layer's options dictionary, allowing maps
+to zoom past the tile server's highest available zoom level by upscaling tiles.
 
 Notice that if you do not use ``SPATIAL_EXTENT``, but you do specify a value for
 the ``DEFAULT_ZOOM`` entry, you **must**  also indicate a ``DEFAULT_CENTER``,

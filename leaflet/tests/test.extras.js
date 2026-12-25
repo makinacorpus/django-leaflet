@@ -42,5 +42,37 @@ describe('Test Leaflet Extras', function() {
             done();
         });
 
+        it("should forward maxNativeZoom to single and multiple tile layers", function() {
+            var spy = sinon.spy(L, 'tileLayer');
+            try {
+                var singleMap = new L.Map.DjangoMap('map', {
+                    djoptions: {
+                        layers: [['OSM', '//{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {}]],
+                        maxzoom: 22,
+                        maxnativezoom: 18
+                    }
+                });
+                assert.equal(spy.lastCall.args[1].maxNativeZoom, 18);
+                assert.equal(spy.lastCall.args[1].maxZoom, 22);
+                singleMap.remove();
+
+                spy.resetHistory();
+                var multiMap = new L.Map.DjangoMap('map', {
+                    djoptions: {
+                        layers: [
+                            ['Default', '//{s}.example.com/{z}/{x}/{y}.png', {}],
+                            ['Custom', '//{s}.example.org/{z}/{x}/{y}.png', {maxNativeZoom: 16}]
+                        ],
+                        maxnativezoom: 18
+                    }
+                });
+                assert.equal(spy.firstCall.args[1].maxNativeZoom, 18);
+                assert.equal(spy.secondCall.args[1].maxNativeZoom, 16);
+                multiMap.remove();
+            } finally {
+                spy.restore();
+            }
+        });
+
     });
 });

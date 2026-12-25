@@ -26,6 +26,7 @@ app_settings = dict({
     'DEFAULT_ZOOM': None,
     'MIN_ZOOM': None,
     'MAX_ZOOM': None,
+    'MAX_NATIVE_ZOOM': None,
     'DEFAULT_CENTER': None,
     'DEFAULT_PRECISION': 6,
     'FORCE_IMAGE_PATH': False,

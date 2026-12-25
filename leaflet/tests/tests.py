@@ -72,6 +72,20 @@ class TemplateTagTest(SimpleTestCase):
         self.assertTrue('"OSM", "//tile.openstreetmap.org/{z}/{x}/{y}.png"' in
                         context['djoptions'])
 
+    def test_max_native_zoom_default_none(self):
+        import json
+        context = leaflet_tags.leaflet_map('map')
+        options = json.loads(context['djoptions'])
+        self.assertIsNone(options['maxnativezoom'])
+
+    def test_max_native_zoom_override(self):
+        import json
+        context = leaflet_tags.leaflet_map(
+            'map', settings_overrides={'MAX_NATIVE_ZOOM': 18}
+        )
+        options = json.loads(context['djoptions'])
+        self.assertEqual(18, options['maxnativezoom'])
+
 
 class LeafletWidgetRenderingTest(SimpleTestCase):
     def test_default_media(self):
